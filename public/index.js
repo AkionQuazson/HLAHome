@@ -11,12 +11,48 @@ const init = () => {
     c = backgroundCanvas.getContext('2d');
     bouncingBalls.push(new Ball(c));
     animate();
+
+    backgroundCanvas.addEventListener('click', handleClick);
+    backgroundCanvas.addEventListener('touchstart', handleTouch);
 }
 
 window.addEventListener("resize", function() {
     backgroundCanvas.width = window.innerWidth;
     backgroundCanvas.height = window.innerHeight;
-    })
+})
+
+const handleClick = (e) => {
+    const rect = backgroundCanvas.getBoundingClientRect();
+    const clickX = e.clientX - rect.left;
+    const clickY = e.clientY - rect.top;
+    checkBallClick(clickX, clickY);
+}
+
+const handleTouch = (e) => {
+    e.preventDefault();
+    const rect = backgroundCanvas.getBoundingClientRect();
+    const touch = e.touches[0];
+    const clickX = touch.clientX - rect.left;
+    const clickY = touch.clientY - rect.top;
+    checkBallClick(clickX, clickY);
+}
+
+const checkBallClick = (x, y) => {
+    bouncingBalls.forEach(ball => {
+        const distance = Math.sqrt(
+            Math.pow(x - ball.position.x, 2) + 
+            Math.pow(y - ball.position.y, 2)
+        );
+        
+        if (distance <= ball.size && !ball.dying) {
+            // Speed up the ball
+            ball.speed = Math.min(ball.speed * 1.5, 30); // Cap at 30
+            
+            // Give it a new random destination
+            ball.destination = randomCoordinates();
+        }
+    });
+}
 
 const randomCoordinates = () => {
     const x = Math.floor(Math.random() * backgroundCanvas.width);
@@ -76,7 +112,7 @@ const animate = () => {
         if (ball.dying) {
             ball.despawn();
         }
-        else if (ball.size < 10) {
+        else if (ball.size < 20) {
             ball.spawn();
         }
         else {

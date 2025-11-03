@@ -16,16 +16,21 @@ canvas {
     align-items: center;
     width: 100vw;
     margin-top: 35vh;
-    filter: drop-shadow(1px, 1px, 3px, #ffffff)
+    filter: drop-shadow(1px, 1px, 3px, #ffffff);
+    pointer-events: none;
 }
 
 h1 {
     padding-top: 45px;
     font-size: 80px;
     margin-bottom: 20px;
+    text-align: center;
+    pointer-events: none;
 }
 
 h2 {
     margin-bottom: 10px;
     font-size: 20px;
+    text-align: center;
+    pointer-events: none;
 }
