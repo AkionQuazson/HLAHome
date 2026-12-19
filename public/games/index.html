@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Games · Homelight Archive</title>
+  <meta name="description" content="Browser games from the Homelight Archive.">
+  <link rel="icon" href="/shared/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/shared/hla.css">
+  <script src="/shared/hla.js"></script>
+  <script src="/shared/balls.js" defer></script>
+  <script src="/shared/catalog.js" defer></script>
+</head>
+<body>
+  <hla-bar sticky></hla-bar>
+  <header class="band">
+    <canvas data-balls data-max="9" data-radius="16" data-every="1400"></canvas>
+    <div class="band-inner">
+      <h1>Games</h1>
+      <p>Play in your browser. Sign in once and your saves follow you to every game.</p>
+    </div>
+  </header>
+  <main class="page">
+    <div data-catalog="/games/catalog.json" data-noun="game"></div>
+    <noscript><p class="empty">The game list needs JavaScript.</p></noscript>
+  </main>
+  <footer class="footer">Homelight Archive</footer>
+</body>
+</html>

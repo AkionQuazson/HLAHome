@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tools · Homelight Archive</title>
+  <meta name="description" content="Web tools and apps from the Homelight Archive.">
+  <link rel="icon" href="/shared/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/shared/hla.css">
+  <script src="/shared/hla.js"></script>
+  <script src="/shared/balls.js" defer></script>
+  <script src="/shared/catalog.js" defer></script>
+</head>
+<body>
+  <hla-bar sticky></hla-bar>
+  <header class="band">
+    <canvas data-balls data-max="9" data-radius="16" data-every="1400"></canvas>
+    <div class="band-inner">
+      <h1>Tools</h1>
+      <p>Everyday apps for the home. One Homelight Archive account works in all of them.</p>
+    </div>
+  </header>
+  <main class="page">
+    <div data-catalog="/tools/catalog.json" data-noun="tool"></div>
+    <noscript><p class="empty">The tool list needs JavaScript.</p></noscript>
+  </main>
+  <footer class="footer">Homelight Archive</footer>
+</body>
+</html>

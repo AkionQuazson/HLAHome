@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account · Homelight Archive</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/shared/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/shared/hla.css">
+  <link rel="stylesheet" href="/account/account.css">
+  <script src="/shared/hla.js"></script>
+  <script src="/shared/balls.js" defer></script>
+  <script src="/account/account.js" defer></script>
+</head>
+<body>
+  <hla-bar></hla-bar>
+  <header class="band">
+    <canvas data-balls data-max="7" data-radius="14" data-every="1600"></canvas>
+    <div class="band-inner">
+      <h1 id="title">Your account</h1>
+      <p id="subtitle">One login for every game and tool on the Homelight Archive.</p>
+    </div>
+  </header>
+
+  <main class="page account">
+    <p class="empty" data-view="loading">Checking your sign-in…</p>
+
+    <section class="panel narrow" data-view="offline" hidden>
+      <h2>Accounts are offline</h2>
+      <p>The account service isn't answering, so signing in isn't possible right now. Games that don't need an account still work.</p>
+      <button class="btn btn-quiet" type="button" id="retry">Try again</button>
+    </section>
+
+    <!-- Signed out -->
+    <section class="panel narrow" data-view="signed-out" hidden>
+      <div class="tabs" role="tablist" aria-label="Sign in or create an account">
+        <button type="button" role="tab" id="tab-signin" aria-controls="form-signin" aria-selected="true">Sign in</button>
+        <button type="button" role="tab" id="tab-register" aria-controls="form-register" aria-selected="false" tabindex="-1">Create account</button>
+      </div>
+
+      <form id="form-signin" role="tabpanel" aria-labelledby="tab-signin" novalidate>
+        <p class="message error" role="alert"></p>
+        <div class="field">
+          <label for="signin-username">Username</label>
+          <input type="text" id="signin-username" name="username" autocomplete="username" autocapitalize="off" spellcheck="false" required>
+        </div>
+        <div class="field">
+          <label for="signin-password">Password</label>
+          <input type="password" id="signin-password" name="password" autocomplete="current-password" required>
+        </div>
+        <button class="btn wide" type="submit">Sign in</button>
+      </form>
+
+      <form id="form-register" role="tabpanel" aria-labelledby="tab-register" novalidate hidden>
+        <p class="message error" role="alert"></p>
+        <div class="field">
+          <label for="register-username">Username</label>
+          <input type="text" id="register-username" name="username" autocomplete="username" autocapitalize="off" spellcheck="false"
+            minlength="3" maxlength="32" pattern="[A-Za-z0-9_.\-]{3,32}" aria-describedby="register-username-hint" required>
+          <span class="hint" id="register-username-hint">3–32 letters, numbers, dots, dashes or underscores. You sign in with this.</span>
+        </div>
+        <div class="field">
+          <label for="register-display">Display name <span class="optional">(optional)</span></label>
+          <input type="text" id="register-display" name="displayName" autocomplete="nickname" maxlength="40" aria-describedby="register-display-hint">
+          <span class="hint" id="register-display-hint">What games and tools call you. Defaults to your username.</span>
+        </div>
+        <div class="field">
+          <label for="register-password">Password</label>
+          <input type="password" id="register-password" name="password" autocomplete="new-password" minlength="8" aria-describedby="register-password-hint" required>
+          <span class="hint" id="register-password-hint">At least 8 characters.</span>
+        </div>
+        <div class="field">
+          <label for="register-confirm">Repeat password</label>
+          <input type="password" id="register-confirm" name="confirm" autocomplete="new-password" required>
+        </div>
+        <button class="btn wide" type="submit">Create account</button>
+      </form>
+    </section>
+
+    <!-- Signed in -->
+    <div class="stack" data-view="signed-in" hidden>
+      <section class="panel" aria-labelledby="profile-heading">
+        <h2 id="profile-heading">Profile</h2>
+        <dl class="facts">
+          <div><dt>Username</dt><dd id="fact-username"></dd></div>
+          <div><dt>Member since</dt><dd id="fact-since"></dd></div>
+        </dl>
+        <form id="form-profile" novalidate>
+          <p class="message" role="status"></p>
+          <div class="field">
+            <label for="profile-display">Display name</label>
+            <input type="text" id="profile-display" name="displayName" autocomplete="nickname" maxlength="40">
+          </div>
+          <button class="btn" type="submit">Save name</button>
+        </form>
+      </section>
+
+      <section class="panel" aria-labelledby="password-heading">
+        <h2 id="password-heading">Password</h2>
+        <form id="form-password" novalidate>
+          <p class="message" role="status"></p>
+          <input type="text" name="username" autocomplete="username" hidden>
+          <div class="field">
+            <label for="password-current">Current password</label>
+            <input type="password" id="password-current" name="currentPassword" autocomplete="current-password" required>
+          </div>
+          <div class="field">
+            <label for="password-new">New password</label>
+            <input type="password" id="password-new" name="newPassword" autocomplete="new-password" minlength="8" aria-describedby="password-new-hint" required>
+            <span class="hint" id="password-new-hint">At least 8 characters. Other browsers you're signed in on will be signed out.</span>
+          </div>
+          <div class="field">
+            <label for="password-confirm">Repeat new password</label>
+            <input type="password" id="password-confirm" name="confirm" autocomplete="new-password" required>
+          </div>
+          <button class="btn" type="submit">Change password</button>
+        </form>
+      </section>
+
+      <section class="panel" aria-labelledby="sessions-heading">
+        <h2 id="sessions-heading">Sign out</h2>
+        <p class="message" role="status" id="signout-message"></p>
+        <div class="row">
+          <button class="btn btn-quiet" type="button" id="signout">Sign out</button>
+          <button class="btn btn-quiet" type="button" id="signout-all">Sign out everywhere</button>
+        </div>
+      </section>
+
+      <section class="panel danger" aria-labelledby="delete-heading">
+        <h2 id="delete-heading">Delete account</h2>
+        <p>Deletes your account and everything games and tools have saved to it. This can't be undone.</p>
+        <form id="form-delete" novalidate>
+          <p class="message" role="alert"></p>
+          <input type="text" name="username" autocomplete="username" hidden>
+          <div class="field">
+            <label for="delete-password">Password</label>
+            <input type="password" id="delete-password" name="password" autocomplete="current-password" required>
+          </div>
+          <button class="btn btn-danger" type="submit">Delete my account</button>
+        </form>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

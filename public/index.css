@@ -1,36 +1,134 @@
-* {
-    margin: 0;
-    padding: 0;
-    user-select: none;
+/* Home page: full-screen bouncing balls behind the welcome text. */
+
+body.home {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
 }
 
-canvas {
-    position: fixed;
-    z-index: -1;
+body.home > canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
 }
 
-.flex {
-    position: absolute;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 100vw;
-    margin-top: 35vh;
-    filter: drop-shadow(1px, 1px, 3px, #ffffff);
-    pointer-events: none;
+body.home hla-bar,
+.hero,
+.tip {
+  position: relative;
+  z-index: 1;
 }
 
-h1 {
-    padding-top: 45px;
-    font-size: 80px;
-    margin-bottom: 20px;
-    text-align: center;
-    pointer-events: none;
+/* Clicks pass through to the balls everywhere except the links. */
+.hero,
+.tip {
+  pointer-events: none;
+}
+.portal {
+  pointer-events: auto;
 }
 
-h2 {
-    margin-bottom: 10px;
-    font-size: 20px;
-    text-align: center;
-    pointer-events: none;
+.hero {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 2rem 1rem 3rem;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: clamp(2.6rem, 8vw, 5.25rem);
+  letter-spacing: -0.01em;
+}
+
+.tagline {
+  margin: 0;
+  max-width: 36rem;
+  color: var(--hla-ink-soft);
+  font-size: clamp(1.05rem, 2.4vw, 1.3rem);
+}
+
+.hero h1,
+.tagline {
+  /* A soft halo so the words stay readable as balls pass behind them. */
+  text-shadow: 0 0 18px var(--hla-bg), 0 0 6px var(--hla-bg), 0 0 2px var(--hla-bg);
+}
+
+.portals {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.portal {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+  width: min(15rem, 80vw);
+  padding: 1.1rem 1.4rem;
+  border: 1px solid var(--hla-line);
+  border-radius: var(--hla-radius);
+  background: var(--hla-surface);
+  box-shadow: var(--hla-shadow);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: var(--hla-ink);
+  text-align: left;
+  text-decoration: none;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+.portal:hover {
+  color: var(--hla-ink);
+  border-color: var(--hla-accent);
+  transform: translateY(-3px);
+}
+.portal-title {
+  font-family: var(--hla-serif);
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+.portal-title::after {
+  content: ' →';
+  color: var(--hla-accent);
+}
+.portal-meta {
+  color: var(--hla-ink-soft);
+  font-size: 0.95rem;
+}
+
+.tip {
+  margin: 0;
+  padding: 0 1rem 1.25rem;
+  text-align: center;
+  color: var(--hla-ink-soft);
+  font-size: 0.85rem;
+  text-shadow: 0 0 8px var(--hla-bg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portal {
+    transition: none;
+  }
+  .portal:hover {
+    transform: none;
+  }
+  .tip {
+    visibility: hidden;
+  }
+}
+
+/* Rapid clicks on balls shouldn't select the words in front of them. */
+body.home {
+  -webkit-user-select: none;
+  user-select: none;
 }

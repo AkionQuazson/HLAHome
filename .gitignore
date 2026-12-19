@@ -1,0 +1,8 @@
+node_modules/
+server/.env
+server/data/
+
+# Games and tools are separate repos cloned into these folders. Only the
+# catalog pages themselves belong to this repo.
+public/games/*/
+public/tools/*/

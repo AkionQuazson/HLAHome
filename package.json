@@ -1,0 +1,14 @@
+{
+  "name": "homelight-archive",
+  "private": true,
+  "description": "The Homelight Archive site: home page, game and tool catalogs, and the shared login.",
+  "type": "module",
+  "scripts": {
+    "postinstall": "npm install --prefix server",
+    "dev": "npm run dev --prefix server",
+    "start": "npm start --prefix server",
+    "test": "npm test --prefix server",
+    "catalog": "node scripts/catalog.js",
+    "catalog:add": "node scripts/catalog.js --add"
+  }
+}

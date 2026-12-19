@@ -1,0 +1,20 @@
+{
+  "name": "hla-server",
+  "private": true,
+  "description": "Homelight Archive account service: one login for every game and tool.",
+  "type": "module",
+  "main": "src/index.js",
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js",
+    "test": "node --test test/api.test.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^11.7.0",
+    "express": "^5.1.0"
+  }
+}

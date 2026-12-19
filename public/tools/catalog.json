@@ -1,0 +1,15 @@
+{
+  "items": [
+    {
+      "slug": "budgetary",
+      "name": "Budgetary",
+      "path": "/tools/budgetary/",
+      "description": "Envelope budgeting: sort spending into categories, log income on a schedule and see what's left to spend each month.",
+      "tags": ["money", "planning"],
+      "status": "beta",
+      "account": "required",
+      "ownServer": true,
+      "color": "#166534"
+    }
+  ]
+}

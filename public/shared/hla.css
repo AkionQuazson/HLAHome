@@ -1,0 +1,402 @@
+/* Homelight Archive site styles: shared by the home page, the catalogs and
+   the account page. Games and tools don't need this file; they get the
+   site bar from /shared/hla.js, which brings its own styles. */
+
+:root {
+  --hla-bg: #fbf9bc;
+  --hla-ink: #2a2418;
+  --hla-ink-soft: #5f5641;
+  --hla-surface: rgba(255, 254, 244, 0.86);
+  --hla-surface-solid: #fffef4;
+  --hla-line: rgba(70, 56, 20, 0.16);
+  --hla-accent: #b45309;
+  --hla-accent-hover: #92400e;
+  --hla-on-accent: #ffffff;
+  --hla-danger: #b91c1c;
+  --hla-ok: #15803d;
+  --hla-focus: #2563eb;
+  --hla-shadow: 0 1px 2px rgba(60, 45, 10, 0.08), 0 8px 24px rgba(60, 45, 10, 0.1);
+  --hla-radius: 14px;
+  --hla-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+  --hla-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --hla-bg: #17150f;
+    --hla-ink: #f4efd9;
+    --hla-ink-soft: #bdb497;
+    --hla-surface: rgba(36, 33, 24, 0.86);
+    --hla-surface-solid: #242118;
+    --hla-line: rgba(244, 230, 180, 0.14);
+    --hla-accent: #f59e0b;
+    --hla-accent-hover: #fbbf24;
+    --hla-on-accent: #1c1405;
+    --hla-danger: #f87171;
+    --hla-ok: #4ade80;
+    --hla-focus: #93c5fd;
+    --hla-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--hla-bg);
+}
+
+/* Layout rules like display: grid would otherwise override hidden. */
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--hla-bg);
+  color: var(--hla-ink);
+  font-family: var(--hla-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--hla-serif);
+  font-weight: 600;
+  line-height: 1.15;
+  margin: 0;
+  text-wrap: balance;
+}
+
+a {
+  color: var(--hla-accent);
+}
+a:hover {
+  color: var(--hla-accent-hover);
+}
+
+:focus-visible {
+  outline: 2px solid var(--hla-focus);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.page {
+  width: min(1100px, 100% - 2rem);
+  margin-inline: auto;
+  padding-block: 1.5rem 4rem;
+}
+
+/* ---------- Page hero with a band of bouncing balls ---------- */
+
+.band {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--hla-line);
+  -webkit-user-select: none;
+  user-select: none;
+}
+.band canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.band-inner {
+  position: relative;
+  width: min(1100px, 100% - 2rem);
+  margin-inline: auto;
+  padding-block: 3.5rem 2.5rem;
+  pointer-events: none;
+}
+.band-inner h1 {
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+}
+.band-inner p {
+  margin: 0.5rem 0 0;
+  max-width: 40rem;
+  color: var(--hla-ink-soft);
+  font-size: 1.1rem;
+}
+.band-inner h1,
+.band-inner p {
+  /* Keeps text readable when a ball passes behind it. */
+  text-shadow: 0 0 12px var(--hla-bg), 0 0 4px var(--hla-bg);
+}
+
+/* ---------- Buttons and forms ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 2.5rem;
+  padding: 0.5rem 1.1rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--hla-accent);
+  color: var(--hla-on-accent);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn:hover {
+  background: var(--hla-accent-hover);
+  color: var(--hla-on-accent);
+}
+.btn:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+.btn-quiet {
+  background: transparent;
+  color: var(--hla-ink);
+  border-color: var(--hla-line);
+}
+.btn-quiet:hover {
+  background: var(--hla-line);
+  color: var(--hla-ink);
+}
+.btn-danger {
+  background: transparent;
+  color: var(--hla-danger);
+  border-color: currentColor;
+}
+.btn-danger:hover {
+  background: var(--hla-danger);
+  color: #fff;
+}
+
+.field {
+  display: grid;
+  gap: 0.3rem;
+  margin-bottom: 1rem;
+}
+.field label {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.field .hint {
+  color: var(--hla-ink-soft);
+  font-size: 0.85rem;
+}
+input[type='text'],
+input[type='password'],
+input[type='search'] {
+  width: 100%;
+  min-height: 2.6rem;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid var(--hla-line);
+  border-radius: 10px;
+  background: var(--hla-surface-solid);
+  color: var(--hla-ink);
+  font: inherit;
+}
+input:focus-visible {
+  outline: 2px solid var(--hla-focus);
+  outline-offset: 0;
+  border-color: transparent;
+}
+
+.message {
+  margin: 0 0 1rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid currentColor;
+  font-size: 0.95rem;
+}
+.message:empty {
+  display: none;
+}
+.message.error {
+  color: var(--hla-danger);
+}
+.message.ok {
+  color: var(--hla-ok);
+}
+
+.panel {
+  background: var(--hla-surface);
+  border: 1px solid var(--hla-line);
+  border-radius: var(--hla-radius);
+  box-shadow: var(--hla-shadow);
+  padding: 1.5rem;
+}
+
+/* ---------- Catalog (games and tools) ---------- */
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin-bottom: 1.5rem;
+}
+.toolbar input[type='search'] {
+  flex: 1 1 16rem;
+  max-width: 24rem;
+  border-radius: 999px;
+  padding-inline: 1rem;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.chip {
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--hla-line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--hla-ink-soft);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.chip:hover {
+  color: var(--hla-ink);
+  border-color: var(--hla-ink-soft);
+}
+.chip[aria-pressed='true'] {
+  background: var(--hla-ink);
+  border-color: var(--hla-ink);
+  color: var(--hla-bg);
+}
+.count {
+  margin-left: auto;
+  color: var(--hla-ink-soft);
+  font-size: 0.9rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background: var(--hla-surface-solid);
+  border: 1px solid var(--hla-line);
+  border-radius: var(--hla-radius);
+  box-shadow: var(--hla-shadow);
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+a.card:hover {
+  color: inherit;
+  transform: translateY(-3px);
+  box-shadow: 0 2px 4px rgba(60, 45, 10, 0.1), 0 14px 32px rgba(60, 45, 10, 0.16);
+}
+.card[aria-disabled='true'] {
+  opacity: 0.8;
+}
+.card-art {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+.card-art img,
+.card-art svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  flex: 1;
+  padding: 1rem 1.1rem 1.1rem;
+}
+.card-body h2 {
+  font-size: 1.3rem;
+}
+.card-body p {
+  margin: 0;
+  color: var(--hla-ink-soft);
+  font-size: 0.95rem;
+}
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: auto;
+  padding-top: 0.6rem;
+}
+.tag,
+.badge {
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  line-height: 1.6;
+}
+.tag {
+  background: var(--hla-line);
+  color: var(--hla-ink-soft);
+}
+.badge {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  background: var(--hla-ink);
+  color: var(--hla-bg);
+  font-weight: 600;
+}
+.badge.account {
+  right: auto;
+  left: 0.6rem;
+  background: var(--hla-surface-solid);
+  color: var(--hla-ink);
+}
+
+.empty {
+  padding: 3rem 1rem;
+  text-align: center;
+  color: var(--hla-ink-soft);
+}
+.empty p {
+  margin: 0 0 1rem;
+}
+
+.footer {
+  padding: 2rem 1rem;
+  text-align: center;
+  color: var(--hla-ink-soft);
+  font-size: 0.85rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+  a.card:hover {
+    transform: none;
+  }
+}
