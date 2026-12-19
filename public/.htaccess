@@ -1,0 +1,20 @@
+# Needs "AllowOverride All" (or at least Options FileInfo Indexes) for this
+# folder in the Apache site config. deploy/homelightarchive.conf has the same
+# rules for servers that don't read .htaccess.
+
+# No auto-generated "Index of /games" pages: folders show their index.html
+# or a 404.
+Options -Indexes
+DirectoryIndex index.html
+
+ErrorDocument 404 /404.html
+
+<IfModule mod_headers.c>
+  # Catalogs change whenever a game or tool is added; always revalidate.
+  <FilesMatch "catalog\.json$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+
+# Games and tools are git clones; never serve their .git folders.
+RedirectMatch 404 /\.git(/|$)

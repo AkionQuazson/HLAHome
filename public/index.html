@@ -1,18 +1,34 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Homelight Archive</title>
-    <link rel="stylesheet" href="./index.css">
-    <script type="text/javascript" src="./index.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Homelight Archive</title>
+  <meta name="description" content="Games and tools to bring light into the home, all under one login.">
+  <link rel="icon" href="/shared/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/shared/hla.css">
+  <link rel="stylesheet" href="/index.css">
+  <script src="/shared/hla.js"></script>
+  <script src="/shared/balls.js" defer></script>
+  <script src="/index.js" defer></script>
 </head>
-<body>
-    <canvas id="background"></canvas>
-    <div class="flex">
-        <h1>Welcome to the Homelight Archive</h1>
-        <h2>Entertainment to bring light into the home (eventually).</h2>
-    </div>
-    <script>init();</script>
+<body class="home">
+  <canvas data-balls="screen" aria-hidden="true"></canvas>
+  <hla-bar overlay></hla-bar>
+  <main class="hero">
+    <h1>Welcome to the Homelight Archive</h1>
+    <p class="tagline">Entertainment to bring light into the home (eventually).</p>
+    <nav class="portals" aria-label="Sections">
+      <a class="portal" href="/games/">
+        <span class="portal-title">Games</span>
+        <span class="portal-meta" data-count="/games/catalog.json" data-noun="game">Play in the browser</span>
+      </a>
+      <a class="portal" href="/tools/">
+        <span class="portal-title">Tools</span>
+        <span class="portal-meta" data-count="/tools/catalog.json" data-noun="tool">Apps for every day</span>
+      </a>
+    </nav>
+  </main>
+  <p class="tip">Tip: click a ball to send it flying.</p>
 </body>
 </html>

@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "slug": "DoubleDown",
+      "name": "Double Down",
+      "path": "/games/DoubleDown/",
+      "description": "A pass-and-play card game for a group around one screen. Make pairs, keep your points low and watch out for double-downs.",
+      "tags": ["cards", "local multiplayer"],
+      "status": "beta",
+      "account": "none",
+      "color": "#9a3412"
+    },
+    {
+      "slug": "9Heroes",
+      "name": "9 Heroes",
+      "path": "/games/9Heroes/",
+      "description": "Turn-based strategy: lead your heroes across the map, spend your actions wisely and end the turn.",
+      "tags": ["strategy", "single player"],
+      "status": "beta",
+      "account": "none",
+      "color": "#1e3a8a"
+    }
+  ]
+}
